@@ -1,0 +1,1252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FINGERS SHOPPING CENTER</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f4f4;
+    color: #222;
+}
+
+header {
+    background: #111;
+    color: gold;
+    text-align: center;
+    padding: 25px 10px;
+}
+
+header h1 {
+    font-size: 30px;
+    letter-spacing: 3px;
+}
+
+header p {
+    color: white;
+    margin-top: 10px;
+}
+
+nav {
+    background: #d4af37;
+    padding: 12px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+nav button {
+    background: transparent;
+    border: none;
+    padding: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+nav button:hover {
+    background: black;
+    color: gold;
+    border-radius: 5px;
+}
+
+.page {
+    display: none;
+    min-height: 65vh;
+    padding: 25px 12px;
+}
+
+.page.active {
+    display: block;
+}
+
+.container {
+    max-width: 650px;
+    margin: 15px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #ccc;
+}
+
+h2 {
+    text-align: center;
+    color: #b8860b;
+    margin-bottom: 20px;
+}
+
+h3 {
+    margin-bottom: 12px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 14px 0 7px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #bbb;
+    border-radius: 7px;
+    font-size: 15px;
+    background: white;
+}
+
+input:focus, select:focus {
+    outline: 2px solid gold;
+}
+
+.gender {
+    display: flex;
+    gap: 20px;
+}
+
+.gender label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.gender input {
+    width: auto;
+}
+
+.main-btn {
+    width: 100%;
+    background: #d4af37;
+    color: black;
+    padding: 14px;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 18px;
+    cursor: pointer;
+}
+
+.main-btn:hover {
+    background: #a98216;
+    color: white;
+}
+
+.main-btn:disabled {
+    background: gray;
+}
+
+.secondary-btn {
+    background: #222;
+    color: white;
+}
+
+.message {
+    text-align: center;
+    margin-top: 15px;
+    font-weight: bold;
+    line-height: 1.6;
+}
+
+.success { color: green; }
+.error { color: red; }
+.pending { color: #c28a00; }
+
+a {
+    color: #a07800;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.welcome, .items {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.welcome p {
+    line-height: 1.8;
+}
+
+.items ul {
+    text-align: left;
+    line-height: 2;
+    padding-left: 30px;
+}
+
+.dashboard-header {
+    background: #111;
+    color: gold;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.dashboard-header h2 {
+    color: gold;
+}
+
+.balance-card {
+    background: linear-gradient(135deg, #111, #6d5513);
+    color: white;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.balance-card h1 {
+    font-size: 30px;
+    color: gold;
+    margin: 15px 0;
+    overflow-wrap: anywhere;
+}
+
+.info-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 10px #ddd;
+}
+
+.info-card h3 {
+    color: #b8860b;
+    border-bottom: 2px solid gold;
+    padding-bottom: 10px;
+}
+
+.info-row {
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    overflow-wrap: anywhere;
+}
+
+.history {
+    margin-top: 10px;
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
+
+.admin-record {
+    background: #fffdf5;
+    border: 1px solid #d4af37;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 15px 0;
+    overflow-wrap: anywhere;
+}
+
+.admin-record h3 {
+    color: #a07800;
+    margin-top: 10px;
+}
+
+.admin-record p {
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+    line-height: 1.5;
+}
+
+.admin-record .balance {
+    color: green;
+    font-weight: bold;
+}
+
+.admin-stat {
+    background: #111;
+    color: gold;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.admin-stat h1 {
+    font-size: 35px;
+}
+
+footer {
+    background: #111;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+footer a {
+    color: gold;
+}
+
+@media(max-width:500px) {
+    header h1 { font-size: 22px; }
+    .container { padding: 18px; }
+    nav button { font-size: 11px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>FINGERS SHOPPING CENTER</h1>
+    <p>LUXURY AT YOUR FINGERTIPS</p>
+</header>
+
+<nav>
+    <button onclick="showPage('home')">HOME</button>
+    <button onclick="showPage('signup')">SIGN UP</button>
+    <button onclick="showPage('login')">LOGIN</button>
+    <button onclick="showPage('dashboard')">MY ACCOUNT</button>
+    <button onclick="showPage('admin')">ADMIN</button>
+</nav>
+
+<!-- PAGE 1: SIGN UP -->
+
+<section id="signup" class="page active">
+<div class="container">
+
+<h2>CREATE YOUR ACCOUNT</h2>
+
+<form id="signupForm">
+
+<fieldset style="padding:15px;border:1px solid gold;border-radius:8px">
+<legend><b>PERSONAL INFORMATION</b></legend>
+
+<label>SURNAME</label>
+<input type="text" id="surname" required placeholder="Enter surname">
+
+<label>FIRST NAME</label>
+<input type="text" id="firstname" required placeholder="Enter first name">
+
+<label>LAST NAME</label>
+<input type="text" id="lastname" placeholder="Enter last name">
+
+<label>COUNTRY</label>
+<input type="text" id="country" required placeholder="Enter country">
+
+<label>STATE OR TOWN</label>
+<input type="text" id="town" required placeholder="Enter town">
+
+<label>DATE OF BIRTH</label>
+<input type="date" id="dob" required>
+
+<label>EMAIL ADDRESS</label>
+<input type="email" id="email" required placeholder="Enter email">
+
+<label>PHONE NUMBER</label>
+<input type="tel" id="phone" required placeholder="Enter phone number">
+
+<label>GENDER</label>
+<div class="gender">
+<label><input type="radio" name="gender" value="Male" required> MALE</label>
+<label><input type="radio" name="gender" value="Female"> FEMALE</label>
+</div>
+
+<label>USERNAME</label>
+<input type="text" id="newUsername" required placeholder="Create username">
+
+<label>PASSWORD</label>
+<input type="password" id="newPassword" minlength="6" required placeholder="Create password">
+
+</fieldset>
+
+<br>
+
+<fieldset style="padding:15px;border:1px solid gold;border-radius:8px">
+<legend><b>INITIAL DEPOSIT</b></legend>
+
+<label>SELECT CURRENCY</label>
+<select id="depositCurrency">
+<option value="GHS">GHANA CEDIS (GH₵)</option>
+<option value="USD">US DOLLARS ($)</option>
+<option value="CAD">CANADIAN DOLLARS (C$)</option>
+<option value="GBP">POUNDS (£)</option>
+<option value="NGN">NAIRA (₦)</option>
+<option value="EUR">EUROS (€)</option>
+</select>
+
+<label>AMOUNT TO DEPOSIT</label>
+<input type="number" id="initialDeposit" min="0" step="0.01" value="0" required>
+
+</fieldset>
+
+<button type="submit" class="main-btn" id="createBtn">CREATE ACCOUNT</button>
+<button type="reset" class="main-btn secondary-btn">RESET</button>
+
+<p id="signupMessage" class="message"></p>
+</form>
+
+<p style="text-align:center;margin-top:20px">
+Already have an account?
+<a onclick="showPage('login')">LOGIN HERE</a>
+</p>
+
+</div>
+</section>
+
+
+<!-- PAGE 2: HOME -->
+
+<section id="home" class="page">
+
+<div class="welcome">
+<h2>WELCOME TO FINGERS SHOPPING CENTER</h2>
+<p>
+Welcome to FINGERS SHOPPING CENTER.
+We provide our customers with quality products
+and five-star services.
+</p>
+</div>
+
+<div class="items">
+<h2>ITEMS WE OFFER</h2>
+<ul>
+<li>CLOTHES</li>
+<li>HOME APPLIANCES</li>
+<li>OFFICE APPLIANCES</li>
+<li>CARS</li>
+<li>PHONES</li>
+<li>LAPTOPS</li>
+</ul>
+
+<h2 style="margin-top:20px">EXPLORE OUR PRODUCTS</h2>
+
+<select id="category">
+<option value="">SELECT A CATEGORY</option>
+<option>CLOTHES</option>
+<option>OFFICE APPLIANCES</option>
+<option>HOME APPLIANCES</option>
+<option>CARS</option>
+<option>PHONES</option>
+<option>LAPTOPS</option>
+</select>
+</div>
+
+<div class="items">
+<h2>WE ARE HERE FOR YOU!</h2>
+<p>We have all your needs with us.</p>
+
+<p style="margin-top:15px">
+PHONE: <a href="tel:0592537559">0592537559</a>
+</p>
+
+<p style="margin-top:10px">
+EMAIL:
+<a href="mailto:fingersshoppingcenter@gmail.com">
+fingersshoppingcenter@gmail.com
+</a>
+</p>
+</div>
+
+</section>
+
+
+<!-- PAGE 3: CUSTOMER LOGIN -->
+
+<section id="login" class="page">
+<div class="container">
+
+<h2>FINGERS SHOPPING CENTER</h2>
+<h3 style="text-align:center">WELCOME BACK!</h3>
+
+<p style="text-align:center;color:gray;margin:15px">
+Login to your account
+</p>
+
+<form id="loginForm">
+
+<label>USERNAME</label>
+<input type="text" id="loginUsername" required placeholder="Enter username">
+
+<label>PASSWORD</label>
+<input type="password" id="loginPassword" required placeholder="Enter password">
+
+<button type="submit" class="main-btn">LOGIN</button>
+<button type="reset" class="main-btn secondary-btn">REFRESH</button>
+
+<p id="loginMessage" class="message"></p>
+
+</form>
+
+<p style="text-align:center;margin-top:20px">
+Don't have an account?
+<a onclick="showPage('signup')">SIGN UP</a>
+</p>
+
+</div>
+</section>
+
+
+<!-- PAGE 4: CUSTOMER DASHBOARD -->
+
+<section id="dashboard" class="page">
+<div class="container">
+
+<div class="dashboard-header">
+<h2>MY ACCOUNT DASHBOARD</h2>
+<p>WELCOME TO YOUR PERSONAL ACCOUNT</p>
+</div>
+
+<div class="balance-card">
+<p>TOTAL AMOUNT DEPOSITED</p>
+<h1 id="displayBalance">GH₵ 0.00</h1>
+<p id="displayCurrency">Ghana Cedis</p>
+</div>
+
+<div class="info-card">
+<h3>CUSTOMER INFORMATION</h3>
+
+<div class="info-row"><strong>FULL NAME:</strong> <span id="displayName"></span></div>
+<div class="info-row"><strong>USERNAME:</strong> <span id="displayUsername"></span></div>
+<div class="info-row"><strong>EMAIL:</strong> <span id="displayEmail"></span></div>
+<div class="info-row"><strong>PHONE:</strong> <span id="displayPhone"></span></div>
+<div class="info-row"><strong>COUNTRY:</strong> <span id="displayCountry"></span></div>
+<div class="info-row"><strong>TOWN:</strong> <span id="displayTown"></span></div>
+<div class="info-row"><strong>DATE OF BIRTH:</strong> <span id="displayDob"></span></div>
+<div class="info-row"><strong>GENDER:</strong> <span id="displayGender"></span></div>
+</div>
+
+<div class="info-card">
+<h3>MAKE ANOTHER DEPOSIT</h3>
+
+<label>AMOUNT</label>
+<input type="number" id="extraDeposit" min="0.01" step="0.01" placeholder="Enter deposit amount">
+
+<button class="main-btn" id="depositBtn" onclick="makeDeposit()">DEPOSIT NOW</button>
+
+<p id="depositMessage" class="message"></p>
+</div>
+
+<div class="info-card">
+<h3>DEPOSIT HISTORY</h3>
+<div id="history" class="history">No deposits yet.</div>
+</div>
+
+<button class="main-btn secondary-btn" onclick="logout()">LOG OUT</button>
+
+</div>
+</section>
+
+
+<!-- PAGE 5: ADMIN LOGIN -->
+
+<section id="admin" class="page">
+<div class="container">
+
+<h2>ADMINISTRATOR LOGIN</h2>
+
+<p style="text-align:center;color:gray">
+AUTHORIZED PERSONNEL ONLY
+</p>
+
+<form id="adminLoginForm">
+
+<label>ADMIN USERNAME</label>
+<input type="text" id="adminUsername" required placeholder="Enter admin username">
+
+<label>ADMIN PASSWORD</label>
+<input type="password" id="adminPassword" required placeholder="Enter admin password">
+
+<button type="submit" class="main-btn">ACCESS ADMIN PANEL</button>
+
+<p id="adminMessage" class="message"></p>
+</form>
+
+</div>
+</section>
+
+
+<!-- PAGE 6: ADMIN CONTROL PANEL -->
+
+<section id="adminPanel" class="page">
+<div class="container">
+
+<div class="dashboard-header">
+<h2>ADMIN CONTROL PANEL</h2>
+<p>FINGERS SHOPPING CENTER</p>
+<p>PRIVATE ADMINISTRATOR AREA</p>
+</div>
+
+<div class="admin-stat">
+<p>TOTAL REGISTERED ACCOUNTS</p>
+<h1 id="totalAccounts">0</h1>
+</div>
+
+<div class="info-card">
+<h3>ALL REGISTERED CUSTOMERS</h3>
+<div id="adminRecords">No registered customers.</div>
+</div>
+
+<button class="main-btn" onclick="loadAdminRecords()">
+REFRESH CUSTOMER RECORDS
+</button>
+
+<button class="main-btn secondary-btn" onclick="adminLogout()">
+ADMIN LOG OUT
+</button>
+
+</div>
+</section>
+
+
+<footer>
+<h3>FINGERS SHOPPING CENTER</h3>
+<p style="margin-top:10px">LUXURY AT YOUR FINGERTIPS</p>
+<p style="margin-top:15px">© 2026 FINGERS SHOPPING CENTER</p>
+<p>ALL RIGHTS RESERVED.</p>
+</footer>
+
+
+<script>
+
+// ========================================
+// CURRENCY SYMBOLS
+// ========================================
+
+const symbols = {
+    GHS: "GH₵",
+    USD: "$",
+    CAD: "C$",
+    GBP: "£",
+    NGN: "₦",
+    EUR: "€"
+};
+
+
+// ========================================
+// ACCOUNT STORAGE
+// ========================================
+
+function getAccounts() {
+    try {
+        const accounts = JSON.parse(
+            localStorage.getItem("fingersAccounts")
+        );
+
+        return Array.isArray(accounts) ? accounts : [];
+
+    } catch (error) {
+        return [];
+    }
+}
+
+function saveAccounts(accounts) {
+    localStorage.setItem(
+        "fingersAccounts",
+        JSON.stringify(accounts)
+    );
+}
+
+function getCustomer() {
+
+    const username = sessionStorage.getItem("currentCustomer");
+
+    if (!username) return null;
+
+    return getAccounts().find(
+        customer => customer.username === username
+    ) || null;
+}
+
+function saveCustomer(updatedCustomer) {
+
+    const accounts = getAccounts();
+
+    const index = accounts.findIndex(
+        customer => customer.username === updatedCustomer.username
+    );
+
+    if (index !== -1) {
+        accounts[index] = updatedCustomer;
+        saveAccounts(accounts);
+    }
+}
+
+
+// ========================================
+// PAGE NAVIGATION
+// ========================================
+
+function showPage(pageId) {
+
+    if (pageId === "dashboard" && !getCustomer()) {
+        alert("PLEASE LOGIN FIRST.");
+        pageId = "login";
+    }
+
+    if (
+        pageId === "adminPanel" &&
+        sessionStorage.getItem("adminLoggedIn") !== "true"
+    ) {
+        pageId = "admin";
+    }
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    window.scrollTo(0, 0);
+
+    if (pageId === "dashboard") {
+        loadDashboard();
+    }
+
+    if (pageId === "adminPanel") {
+        loadAdminRecords();
+    }
+}
+
+
+// ========================================
+// CUSTOMER SIGN UP SYSTEM
+// ========================================
+
+document.getElementById("signupForm").addEventListener(
+"submit", function(event) {
+
+    event.preventDefault();
+
+    const surname = document.getElementById("surname").value.trim();
+    const firstname = document.getElementById("firstname").value.trim();
+    const lastname = document.getElementById("lastname").value.trim();
+    const country = document.getElementById("country").value.trim();
+    const town = document.getElementById("town").value.trim();
+    const dob = document.getElementById("dob").value;
+    const email = document.getElementById("email").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const username = document.getElementById("newUsername").value.trim();
+    const password = document.getElementById("newPassword").value;
+    const gender = document.querySelector('input[name="gender"]:checked');
+    const deposit = Number(document.getElementById("initialDeposit").value);
+    const currency = document.getElementById("depositCurrency").value;
+
+    const message = document.getElementById("signupMessage");
+    const button = document.getElementById("createBtn");
+
+    if (!gender) {
+        message.className = "message error";
+        message.textContent = "PLEASE SELECT YOUR GENDER!";
+        return;
+    }
+
+    if (!dob || new Date(dob + "T00:00:00") > new Date()) {
+        message.className = "message error";
+        message.textContent = "PLEASE ENTER A VALID DATE OF BIRTH!";
+        return;
+    }
+
+    if (!Number.isFinite(deposit) || deposit < 0) {
+        message.className = "message error";
+        message.textContent = "PLEASE ENTER A VALID DEPOSIT!";
+        return;
+    }
+
+    const accounts = getAccounts();
+
+    if (accounts.some(customer =>
+        customer.username.toLowerCase() === username.toLowerCase()
+    )) {
+        message.className = "message error";
+        message.textContent = "USERNAME ALREADY EXISTS!";
+        return;
+    }
+
+    const customer = {
+        surname,
+        firstname,
+        lastname,
+        country,
+        town,
+        dob,
+        email,
+        phone,
+        gender: gender.value,
+        username,
+        password,
+        balance: deposit,
+        currency,
+        history: deposit > 0 ? [{
+            amount: deposit,
+            date: new Date().toLocaleString()
+        }] : []
+    };
+
+    button.disabled = true;
+
+    let seconds = 10;
+
+    message.className = "message pending";
+    message.textContent =
+        "ACCOUNT CREATION PENDING... " + seconds + " SECONDS";
+
+    const timer = setInterval(function() {
+
+        seconds--;
+
+        if (seconds > 0) {
+
+            message.textContent =
+                "ACCOUNT CREATION PENDING... " + seconds + " SECONDS";
+
+        } else {
+
+            clearInterval(timer);
+
+            try {
+
+                const latestAccounts = getAccounts();
+
+                if (latestAccounts.some(account =>
+                    account.username.toLowerCase() === username.toLowerCase()
+                )) {
+                    throw new Error("USERNAME ALREADY EXISTS");
+                }
+
+                latestAccounts.push(customer);
+                saveAccounts(latestAccounts);
+
+                sessionStorage.setItem(
+                    "currentCustomer",
+                    customer.username
+                );
+
+                message.className = "message success";
+                message.textContent = "ACCOUNT CREATED SUCCESSFULLY!";
+
+                button.disabled = false;
+                signupForm.reset();
+
+                setTimeout(function() {
+                    showPage("dashboard");
+                }, 1200);
+
+            } catch (error) {
+
+                message.className = "message error";
+                message.textContent =
+                    error.message === "USERNAME ALREADY EXISTS"
+                    ? error.message
+                    : "UNABLE TO SAVE ACCOUNT.";
+
+                button.disabled = false;
+
+            }
+        }
+
+    }, 1000);
+
+});
+
+
+// ========================================
+// CUSTOMER LOGIN SYSTEM
+// ========================================
+
+document.getElementById("loginForm").addEventListener(
+"submit", function(event) {
+
+    event.preventDefault();
+
+    const username =
+        document.getElementById("loginUsername").value.trim();
+
+    const password =
+        document.getElementById("loginPassword").value;
+
+    const message = document.getElementById("loginMessage");
+
+    const customer = getAccounts().find(account =>
+        account.username.toLowerCase() === username.toLowerCase()
+        && account.password === password
+    );
+
+    if (customer) {
+
+        sessionStorage.setItem(
+            "currentCustomer",
+            customer.username
+        );
+
+        message.className = "message success";
+        message.textContent = "LOGIN SUCCESSFUL!";
+
+        setTimeout(function() {
+            showPage("dashboard");
+        }, 1000);
+
+    } else {
+
+        message.className = "message error";
+        message.textContent = "INCORRECT USERNAME OR PASSWORD!";
+
+    }
+
+});
+
+
+// ========================================
+// CUSTOMER DASHBOARD
+// ========================================
+
+function loadDashboard() {
+
+    const customer = getCustomer();
+
+    if (!customer) {
+        showPage("login");
+        return;
+    }
+
+    const fullName = [
+        customer.surname,
+        customer.firstname,
+        customer.lastname
+    ].filter(Boolean).join(" ");
+
+    document.getElementById("displayName").textContent = fullName;
+    document.getElementById("displayUsername").textContent = customer.username;
+    document.getElementById("displayEmail").textContent = customer.email;
+    document.getElementById("displayPhone").textContent = customer.phone;
+    document.getElementById("displayCountry").textContent = customer.country;
+    document.getElementById("displayTown").textContent = customer.town;
+    document.getElementById("displayDob").textContent = customer.dob;
+    document.getElementById("displayGender").textContent = customer.gender;
+
+    document.getElementById("displayBalance").textContent =
+        (symbols[customer.currency] || "") + " " +
+        Number(customer.balance).toLocaleString(undefined, {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+
+    document.getElementById("displayCurrency").textContent =
+        customer.currency;
+
+    const history = document.getElementById("history");
+    history.replaceChildren();
+
+    if (!customer.history || customer.history.length === 0) {
+
+        history.textContent = "No deposits yet.";
+
+    } else {
+
+        customer.history.forEach(function(item, index) {
+
+            const entry = document.createElement("p");
+
+            entry.textContent =
+                (index + 1) + ". " +
+                symbols[customer.currency] + " " +
+                Number(item.amount).toFixed(2) +
+                " - " + item.date;
+
+            history.appendChild(entry);
+
+        });
+
+    }
+
+}
+
+
+// ========================================
+// MAKE ANOTHER DEPOSIT
+// ========================================
+
+function makeDeposit() {
+
+    const customer = getCustomer();
+
+    const amountInput = document.getElementById("extraDeposit");
+    const message = document.getElementById("depositMessage");
+    const button = document.getElementById("depositBtn");
+
+    const amount = Number(amountInput.value);
+
+    if (!customer) {
+        message.className = "message error";
+        message.textContent = "PLEASE LOGIN FIRST.";
+        return;
+    }
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+        message.className = "message error";
+        message.textContent = "ENTER A VALID DEPOSIT AMOUNT.";
+        return;
+    }
+
+    button.disabled = true;
+
+    let seconds = 5;
+
+    message.className = "message pending";
+    message.textContent = "PROCESSING DEPOSIT... " + seconds;
+
+    const timer = setInterval(function() {
+
+        seconds--;
+
+        if (seconds > 0) {
+
+            message.textContent = "PROCESSING DEPOSIT... " + seconds;
+
+        } else {
+
+            clearInterval(timer);
+
+            try {
+
+                const latestCustomer = getCustomer();
+
+                if (!latestCustomer) {
+                    throw new Error("ACCOUNT NOT FOUND");
+                }
+
+                latestCustomer.balance += amount;
+
+                if (!latestCustomer.history) {
+                    latestCustomer.history = [];
+                }
+
+                latestCustomer.history.push({
+                    amount: amount,
+                    date: new Date().toLocaleString()
+                });
+
+                saveCustomer(latestCustomer);
+
+                amountInput.value = "";
+
+                loadDashboard();
+
+                message.className = "message success";
+                message.textContent =
+                    "DEPOSIT REQUEST COMPLETED SUCCESSFULLY!";
+
+            } catch (error) {
+
+                message.className = "message error";
+                message.textContent = "UNABLE TO SAVE DEPOSIT.";
+
+            }
+
+            button.disabled = false;
+
+        }
+
+    }, 1000);
+
+}
+
+
+// ========================================
+// CUSTOMER LOGOUT
+// ========================================
+
+function logout() {
+
+    sessionStorage.removeItem("currentCustomer");
+
+    document.getElementById("loginForm").reset();
+    document.getElementById("loginMessage").textContent = "";
+
+    showPage("login");
+}
+
+
+// ========================================
+// ADMIN LOGIN SYSTEM
+// ========================================
+
+const ADMIN_USERNAME = "PEPRAH";
+const ADMIN_PASSWORD = "WILLIAMS";
+
+document.getElementById("adminLoginForm").addEventListener(
+"submit", function(event) {
+
+    event.preventDefault();
+
+    const username =
+        document.getElementById("adminUsername").value.trim();
+
+    const password =
+        document.getElementById("adminPassword").value;
+
+    const message = document.getElementById("adminMessage");
+
+    if (
+        username === ADMIN_USERNAME &&
+        password === ADMIN_PASSWORD
+    ) {
+
+        sessionStorage.setItem("adminLoggedIn", "true");
+
+        message.className = "message success";
+        message.textContent = "ADMIN ACCESS GRANTED!";
+
+        setTimeout(function() {
+            showPage("adminPanel");
+        }, 1000);
+
+    } else {
+
+        message.className = "message error";
+        message.textContent = "ACCESS DENIED! INVALID ADMIN DETAILS.";
+
+    }
+
+});
+
+
+// ========================================
+// ADMIN CUSTOMER RECORDS
+// ========================================
+
+function loadAdminRecords() {
+
+    if (sessionStorage.getItem("adminLoggedIn") !== "true") {
+        showPage("admin");
+        return;
+    }
+
+    const accounts = getAccounts();
+
+    const records = document.getElementById("adminRecords");
+
+    document.getElementById("totalAccounts").textContent =
+        accounts.length;
+
+    records.replaceChildren();
+
+    if (accounts.length === 0) {
+
+        records.textContent = "NO CUSTOMER ACCOUNTS FOUND.";
+
+        return;
+    }
+
+    accounts.forEach(function(customer, index) {
+
+        const card = document.createElement("div");
+        card.className = "admin-record";
+
+        const heading = document.createElement("h3");
+
+        heading.textContent =
+            "CUSTOMER ACCOUNT #" + (index + 1);
+
+        card.appendChild(heading);
+
+        const details = [
+            ["FULL NAME",
+                [customer.surname, customer.firstname,
+                customer.lastname].filter(Boolean).join(" ")],
+
+            ["USERNAME", customer.username],
+            ["EMAIL", customer.email],
+            ["PHONE NUMBER", customer.phone],
+            ["COUNTRY", customer.country],
+            ["TOWN", customer.town],
+            ["DATE OF BIRTH", customer.dob],
+            ["GENDER", customer.gender],
+
+            ["INITIAL DEPOSIT",
+                (symbols[customer.currency] || "") + " " +
+                Number(customer.history?.[0]?.amount || 0).toFixed(2)],
+
+            ["CURRENT BALANCE",
+                (symbols[customer.currency] || "") + " " +
+                Number(customer.balance).toFixed(2)]
+        ];
+
+        details.forEach(function(detail) {
+
+            const paragraph = document.createElement("p");
+            const strong = document.createElement("strong");
+
+            strong.textContent = detail[0] + ": ";
+
+            paragraph.appendChild(strong);
+
+            paragraph.appendChild(
+                document.createTextNode(detail[1] || "Not available")
+            );
+
+            if (detail[0] === "CURRENT BALANCE") {
+                paragraph.className = "balance";
+            }
+
+            card.appendChild(paragraph);
+
+        });
+
+        const historyTitle = document.createElement("h3");
+        historyTitle.textContent = "DEPOSIT HISTORY";
+
+        card.appendChild(historyTitle);
+
+        if (customer.history && customer.history.length > 0) {
+
+            customer.history.forEach(function(item, i) {
+
+                const entry = document.createElement("p");
+
+                entry.textContent =
+                    (i + 1) + ". " +
+                    (symbols[customer.currency] || "") + " " +
+                    Number(item.amount).toFixed(2) +
+                    " - " + item.date;
+
+                card.appendChild(entry);
+
+            });
+
+        } else {
+
+            const empty = document.createElement("p");
+            empty.textContent = "NO DEPOSITS RECORDED.";
+
+            card.appendChild(empty);
+
+        }
+
+        records.appendChild(card);
+
+    });
+
+}
+
+
+// ========================================
+// ADMIN LOGOUT
+// ========================================
+
+function adminLogout() {
+
+    sessionStorage.removeItem("adminLoggedIn");
+
+    document.getElementById("adminLoginForm").reset();
+    document.getElementById("adminMessage").textContent = "";
+
+    showPage("admin");
+}
+
+</script>
+
+</body>
+</html>
